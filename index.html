@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>تحديث مركز العمليات للصحة</title>
+    <link rel="icon" type="image/png" href="./logo-left.png" />
+</head>
+  <body>
+  <div id="global-copy-toast" aria-live="polite">تم النسخ</div>
+  <!-- Intro overlay (no sound) -->
+  <div id="intro-overlay" aria-hidden="true">
+    <div class="intro-card">
+      <div class="siren"><span class="light red"></span><span class="light blue"></span></div>
+      <div class="intro-title">EMS</div>
+      <div class="heartbeat"><span></span></div>
+    </div>
+  </div>
+  <script>
+  // Intro fade-out
+  (function(){
+    var el = document.getElementById('intro-overlay');
+    if(el){ setTimeout(function(){ el.classList.add('hide'); el.addEventListener('transitionend', function(){ el.remove && el.remove(); }, {once:true}); }, 1400); }
+  })();
+  // Toast 'تم النسخ' on copy button clicks
+  (function(){
+    function nearestButton(el){ return el && (el.tagName==='BUTTON' ? el : (el.closest && el.closest('button'))); }
+    document.addEventListener('click', function(e){
+      var btn = nearestButton(e.target);
+      if(!btn) return; var txt=(btn.textContent||'').trim();
+      if(/نسخ\s*النتيجة/.test(txt)){
+        var t=document.getElementById('global-copy-toast'); if(!t) return;
+        t.classList.add('show'); setTimeout(function(){ t.classList.remove('show'); }, 1300);
+      }
+    }, true);
+  })();
+  // v68: Ensure NAME input in newly added rows is full width on mobile
+  ;(function(){
+    if(!window.matchMedia || !window.matchMedia('(max-width: 768px)').matches){ return; }
+    function tweak(){
+      var inputs=document.querySelectorAll('.items input[type="text"]');
+      inputs.forEach(function(el){
+        var ph=(el.getAttribute('placeholder')||'').trim();
+        if(!/كود/i.test(ph)){
+          el.style.width='100%'; el.style.minHeight='64px'; el.style.height='64px'; el.style.fontSize='17px'; el.style.lineHeight='1.35';
+        }
+      });
+    }
+    tweak(); var mo=new MutationObserver(tweak); mo.observe(document.body,{childList:true,subtree:true});
+  })();
+  </script>
+
+    <div id="root"></div>
+    <script type="module" src="./src/main.jsx"></script>
+  </body>
+</html>
